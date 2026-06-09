@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Matteo Cola | Freelance Developer Switzerland - Web Development Lugano</title>
+    <meta name="title" content="Matteo Cola | Freelance Developer Switzerland - Web Development Lugano">
+    <meta name="description"
+        content="Freelance full-stack developer based in Lugano, Switzerland. Building high-performance React and Next.js websites and web applications for startups and businesses across Switzerland.">
+    <meta name="keywords"
+        content="freelance developer Switzerland, web developer Lugano, fullstack developer Ticino, React developer Switzerland, Next.js freelancer, web development Lugano, sviluppatore Ticino">
+    <meta name="author" content="Matteo Cola">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="geo.region" content="CH-TI">
+    <meta name="geo.placename" content="Lugano">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://matteocola.com/en/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://matteocola.com/en/">
+    <meta property="og:title" content="Matteo Cola | Freelance Developer Switzerland">
+    <meta property="og:description"
+        content="Full-stack developer building high-performance React and Next.js websites for Swiss startups and businesses. Based in Lugano, Ticino.">
+    <meta property="og:image" content="https://matteocola.com/en/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Matteo Cola - Freelance Developer">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://matteocola.com/en/">
+    <meta name="twitter:title" content="Matteo Cola | Freelance Developer Switzerland">
+    <meta name="twitter:description"
+        content="Full-stack developer building high-performance React and Next.js websites for Swiss startups and businesses.">
+    <meta name="twitter:image" content="https://matteocola.com/en/assets/og-image.png">
+
+    <!-- Hreflang Tags -->
+    <link rel="alternate" hreflang="en" href="https://matteocola.com/en/">
+    <link rel="alternate" hreflang="it" href="https://matteocola.com/it/">
+    <link rel="alternate" hreflang="x-default" href="https://matteocola.com/en/">
+
+    <!-- Structured Data - Local Business / Person -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Matteo Cola - Freelance Developer",
+        "image": "https://matteocola.com/en/assets/og-image.png",
+        "description": "Freelance full-stack web developer specializing in React and Next.js development for Swiss businesses.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Lugano",
+            "addressRegion": "Ticino",
+            "addressCountry": "CH"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "46.0037",
+            "longitude": "8.9511"
+        },
+        "url": "https://matteocola.com",
+        "email": "matteo.cola@hotmail.com",
+        "priceRange": "CHF 400+",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Switzerland"
+        },
+        "knowsAbout": ["Web Development", "React", "Next.js", "Full-Stack Development", "JavaScript", "Python"],
+        "sameAs": [
+            "https://www.linkedin.com/in/matteo-cola-8b88a936b",
+            "https://github.com/retr0-m"
+        ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505;
+            color: #fff;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(90deg, #3b82f6, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-glow {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-4xl">
+        <div class="glass rounded-full px-6 py-3 flex justify-between items-center">
+            <a href="../index.html" class="font-extrabold text-xl tracking-tighter">M.COLA<span
+                    class="text-blue-500">.</span></a>
+            <div id="nav-list" class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#" class="text-white border-b border-blue-500">Home</a>
+                <a href="./showcase/index.html" class="hover:text-white transition">Portfolio</a>
+                <a href="./prices/index.html" class="hover:text-white transition">Prices</a>
+                <a href="https://billing.matteocola.com"
+                    class="hover:text-white text-blue-400 transition font-semibold">Get a Quote</a>
+            </div>
+            <a href="https://billing.matteocola.com"
+                class="bg-white text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-blue-500 hover:text-white transition">Hire
+                Me</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col justify-center items-center px-6 relative pt-20">
+        <div class="absolute inset-0 bg-gradient-glow pointer-events-none"></div>
+        <div class="text-center max-w-4xl" data-aos="fade-up" data-aos-duration="1000">
+            <span
+                class="inline-block px-4 py-1 rounded-full border border-blue-500/30 text-blue-400 text-xs font-bold mb-6 tracking-widest uppercase">Lugano
+                // FullStack Developer</span>
+            <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight mb-8">
+                Your next site <br />
+                <span class="text-gradient underline decoration-blue-500/20">is already built.</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                I build high-performance React/Next.js sites and web apps for selected businesses — with a full project
+                plan, timeline, and transparent pricing before we start.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="https://billing.matteocola.com"
+                    class="bg-blue-600 px-8 py-4 rounded-xl font-bold hover:scale-105 transition active:scale-95 shadow-lg shadow-blue-500/20">
+                    Get Your Free Quote →
+                </a>
+                <a href="#work" class="glass px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition">See My
+                    Work</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="model" class="py-24 px-6 container mx-auto">
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-3xl glass" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-4xl mb-4 italic text-blue-500 font-black">01</div>
+                <h3 class="text-xl font-bold mb-3">Describe Your Project</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Tell me what you want to build. Answer a few quick
+                    questions and get a full AI-generated project plan in seconds.</p>
+            </div>
+            <div class="p-8 rounded-3xl glass border-blue-500/50" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-4xl mb-4 italic text-blue-500 font-black">02</div>
+                <h3 class="text-xl font-bold mb-3">Get Your Plan & Quote</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Receive a detailed PDF with roadmap, estimated hours,
+                    delivery timeline, and transparent pricing — before committing to anything.</p>
+            </div>
+            <div class="p-8 rounded-3xl glass" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-4xl mb-4 italic text-blue-500 font-black">03</div>
+                <h3 class="text-xl font-bold mb-3">We Build It Together</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Once you're happy with the plan, we kick off. Regular
+                    updates, clean code, and delivery on time — guaranteed.</p>
+            </div>
+        </div>
+
+        <!-- billing CTA banner -->
+        <div class="mt-12 glass rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 border-blue-500/20"
+            data-aos="fade-up">
+            <div>
+                <p class="text-xs text-blue-400 font-bold uppercase tracking-widest mb-2">Free — No signup required</p>
+                <h3 class="text-2xl font-extrabold mb-1">Get your project plan in 60 seconds.</h3>
+                <p class="text-gray-400 text-sm">Describe your idea, answer 3 questions, get a full roadmap and price
+                    estimate instantly.</p>
+            </div>
+            <a href="https://billing.matteocola.com"
+                class="flex-shrink-0 bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-500 transition shadow-lg shadow-blue-500/20 whitespace-nowrap">
+                Try it now →
+            </a>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 px-6 container mx-auto">
+        <h2 class="text-3xl font-bold mb-12 flex items-center gap-4" data-aos="fade-right">
+            Selected Showcase <span class="h-[1px] flex-grow bg-white/10"></span>
+        </h2>
+        <div class="grid md:grid-cols-12 gap-6">
+            <div class="md:col-span-8 h-80 glass rounded-3xl p-8 relative overflow-hidden group" data-aos="zoom-in">
+                <div class="relative z-10">
+                    <span class="text-xs font-bold text-blue-400">ARTIFICIAL INTELLIGENCE • SAAS</span>
+                    <h3 class="text-3xl font-bold mt-2">LeadIntellect System</h3>
+                    <p class="text-gray-400 mt-4 max-w-sm text-sm">AI-powered lead qualification platform. Glass-morph
+                        interface, WebGL animations, multi-section landing page optimized for conversion.</p>
+                    <a href="https://www.leadintellectsystem.com"
+                        class="mt-6 inline-block font-bold text-sm underline hover:text-blue-400">View Live Site →</a>
+                    <div class="mt-4 flex items-center gap-2 text-xs">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-500">5/5 Quality • Speed • Communication • Value</span>
+                    </div>
+                </div>
+                <div
+                    class="absolute right-[-10%] bottom-[-10%] w-2/3 h-full bg-blue-600/20 blur-3xl rounded-full transition group-hover:bg-blue-600/30">
+                </div>
+            </div>
+            <div class="md:col-span-8 h-80 glass rounded-3xl p-8 relative overflow-hidden group" data-aos="zoom-in">
+                <div class="relative z-10">
+                    <span class="text-xs font-bold text-blue-400">WELLNESS • BRANDING</span>
+                    <h3 class="text-3xl font-bold mt-2">Alveo Animi</h3>
+                    <p class="text-gray-400 mt-4 max-w-sm text-sm">A clean, modern website with elegant design and
+                        smooth user experience, crafted to reflect the brand's professional identity.</p>
+                    <a href="https://alveoanimi.ch"
+                        class="mt-6 inline-block font-bold text-sm underline hover:text-blue-400">View Live Site →</a>
+                    <div class="mt-4 flex items-center gap-2 text-xs">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-500">5/5 Quality • Speed • Communication • Value</span>
+                    </div>
+                </div>
+                <div
+                    class="absolute right-[-10%] bottom-[-10%] w-2/3 h-full bg-blue-600/20 blur-3xl rounded-full transition group-hover:bg-blue-600/30">
+                </div>
+            </div>
+            <div class="md:col-span-8 h-80 glass rounded-3xl p-8 relative overflow-hidden group" data-aos="zoom-in">
+                <div class="relative z-10">
+                    <span class="text-xs font-bold text-blue-400">EDUCATION • BOOKING SYSTEM</span>
+                    <h3 class="text-3xl font-bold mt-2">Casagrande Ripetizioni</h3>
+                    <p class="text-gray-400 mt-4 max-w-sm text-sm">Complete tutoring platform with automated booking
+                        system, admin dashboard, and SMTP notifications. Built for seamless student-tutor coordination.
+                    </p>
+                    <a href="https://www.casagranderipetizioni.ch"
+                        class="mt-6 inline-block font-bold text-sm underline hover:text-blue-400">View Live Site →</a>
+                    <div class="mt-4 flex items-center gap-2 text-xs">
+                        <span class="text-yellow-400">★★★★★</span>
+                        <span class="text-gray-500">5/5 Quality • Speed • Communication • Value</span>
+                    </div>
+                </div>
+                <div
+                    class="absolute right-[-10%] bottom-[-10%] w-2/3 h-full bg-blue-600/20 blur-3xl rounded-full transition group-hover:bg-blue-600/30">
+                </div>
+            </div>
+            <div class="md:col-span-4 h-80 glass rounded-3xl p-8 group overflow-hidden" data-aos="zoom-in"
+                data-aos-delay="100">
+                <span class="text-xs font-bold text-teal-400">LOCAL / SHOWCASE</span>
+                <h3 class="text-2xl font-bold mt-2">Other success stories</h3>
+                <p class="text-gray-400 mt-4 text-sm">View my whole portfolio containing websites, mobile apps, and
+                    more.</p>
+                <div
+                    class="mt-12 bg-white/5 p-4 rounded-xl group-hover:translate-y-1 translate-y-0 transition-transform hover:bg-white/10 cursor-pointer hover:shadow-lg">
+                    <a href="./showcase/index.html">
+                        <div class="h-2 w-full bg-white/10 rounded mb-2">View full portfolio →</div>
+                    </a>
+                    <div class="h-2 w-1/2 bg-white/10 rounded"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 px-6 container mx-auto">
+        <h2 class="text-3xl font-bold mb-12 text-center" data-aos="fade-up">
+            What Clients Say
+        </h2>
+        <div class="max-w-4xl mx-auto glass rounded-3xl p-12 relative overflow-hidden" data-aos="fade-up"
+            data-aos-delay="100">
+            <div class="absolute top-8 left-8 text-6xl text-blue-500/20 font-black">"</div>
+            <div class="relative z-10">
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Matteo was truly exceptional in creating my website. Beyond being extremely professional, he was
+                    incredibly quick to respond and make changes, with a level of availability that's truly rare. He
+                    understood my vision almost without explanation, immediately grasping the style I had in mind. He
+                    added innovative ideas and excellent design suggestions, improving the project well beyond my
+                    expectations. I highly recommend Matteo to anyone who wants a well-crafted website with attention to
+                    detail, created by someone competent, intuitive, and truly passionate about their work.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="font-bold">Petra Casagrande - casagranderipetizioni.ch</p>
+                        <p class="text-gray-500 text-sm">
+                            <a href="https://www.casagranderipetizioni.ch" target="_blank">Web Development Project</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-6xl text-blue-500/20 font-black rotate-180">"</div>
+        </div>
+        <div class="mt-5 max-w-4xl mx-auto glass rounded-3xl p-12 relative overflow-hidden" data-aos="fade-up"
+            data-aos-delay="100">
+            <div class="absolute top-8 left-8 text-6xl text-blue-500/20 font-black">"</div>
+            <div class="relative z-10">
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Thank you Matteo from the heart for the beautiful work on our website. You perfectly understood the
+                    spirit of our
+                    cultural association and translated it into an elegant and functional design. Your creativity,
+                    technical precision, and
+                    dedication to the project were evident in every detail. You truly have a special talent and a bright
+                    future ahead of
+                    you!
+                </p>
+                <div class="flex items-center gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-yellow-400 text-sm">★★★★★</span>
+                        </div>
+                        <p class="font-bold">Daniela Colloca - alveoanimi.ch</p>
+                        <p class="text-gray-500 text-sm">
+                            <a href="https://www.alveoanimi.ch" target="_blank">Web Development Project</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-8 right-8 text-6xl text-blue-500/20 font-black rotate-180">"</div>
+        </div>
+    </section>
+
+    <section id="kis" class="py-24 px-6 bg-blue-950/20 relative">
+        <div class="container mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <span class="text-blue-500 font-black tracking-widest uppercase text-sm">Enterprise Security</span>
+                <h2 class="text-5xl font-extrabold mt-4 mb-6 leading-tight">Keep It Safe <br /><span
+                        class="text-gray-500">(KIS)</span></h2>
+                <p class="text-gray-400 text-lg mb-8">Building a website is easy. Keeping it yours is the hard part. KIS
+                    offers autonomous penetration testing for Startups & SaaS.</p>
+                <ul class="space-y-4 mb-10">
+                    <li class="flex items-center gap-3 font-medium"><span class="text-blue-500">✔</span> AI-Driven
+                        Attack Planning</li>
+                    <li class="flex items-center gap-3 font-medium"><span class="text-blue-500">✔</span> Real-time
+                        Vulnerability Triage</li>
+                    <li class="flex items-center gap-3 font-medium"><span class="text-blue-500">✔</span>
+                        Compliance-Ready Dashboards</li>
+                </ul>
+                <a href="https://keeping-it-safe.com"
+                    class="inline-block bg-white text-black px-10 py-4 rounded-2xl font-black hover:bg-blue-500 hover:text-white transition shadow-2xl">Discover
+                    KIS Security</a>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <div class="p-1 aspect-square rounded-3xl relative z-10 flex items-center justify-center">
+                    <img src="./assets/KIS.png" alt="">
+                </div>
+                <div class="absolute -inset-4 bg-blue-500/10 blur-2xl rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 px-6 container mx-auto text-center">
+        <h2 class="text-4xl font-extrabold mb-4" data-aos="fade-up">Simple Pricing.</h2>
+        <p class="text-gray-400 mb-16 max-w-xl mx-auto" data-aos="fade-up">Every project starts with a free quote — no
+            commitment. Prices are calculated based on your specific needs.</p>
+        <div class="grid md:grid-cols-2 max-w-4xl mx-auto gap-8">
+            <div class="glass p-10 rounded-3xl text-left border-white/5" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-bold mb-2">Website & Web App</h3>
+                <div class="text-5xl font-black my-6">from <span class="text-gradient">400 CHF</span></div>
+                <p class="text-gray-400 text-sm mb-8">Landing pages, portfolio sites, booking systems, dashboards —
+                    built with modern React/Next.js.</p>
+                <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                    <li>• React / Next.js Source Code</li>
+                    <li>• 100% SEO Optimized</li>
+                    <li>• Domain Setup included</li>
+                    <li>• Full project plan before start</li>
+                </ul>
+                <a href="https://billing.matteocola.com"
+                    class="block w-full text-center border border-white/20 py-3 rounded-xl hover:bg-white hover:text-black transition font-bold">Get
+                    Free Quote →</a>
+            </div>
+            <div class="glass p-10 rounded-3xl text-left bg-white/5 border-blue-500/30" data-aos="fade-up"
+                data-aos-delay="200">
+                <h3 class="text-xl font-bold mb-2">Custom Build / Security</h3>
+                <div class="text-5xl font-black my-6 text-gradient italic">Contact</div>
+                <p class="text-gray-400 text-sm mb-8">For complex SaaS, Enterprise Security, or bespoke apps.</p>
+                <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                    <li>• Full Stack App Architecture</li>
+                    <li>• Continuous Security Testing</li>
+                    <li>• API Integrations & Backend</li>
+                    <li>• Dedicated Weekly Support</li>
+                </ul>
+                <a href="mailto:matteo.cola@hotmail.com"
+                    class="block w-full text-center bg-blue-600 py-3 rounded-xl hover:bg-blue-500 transition font-bold">Discuss
+                    Project</a>
+            </div>
+        </div>
+        <a href="./prices/index.html"
+            class="inline-block bg-white mt-20 text-black px-10 py-4 rounded-3xl font-black hover:bg-blue-500 hover:text-white transition shadow-2xl"
+            data-aos="fade-down">View all prices</a>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 px-6">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="font-black text-xl">MATTEO COLA.</h4>
+                <p class="text-gray-500 text-sm mt-1">FullStack Developer based in Lugano, Switzerland.</p>
+            </div>
+            <div class="flex gap-6 text-sm font-bold">
+                <a href="https://www.linkedin.com/in/matteo-cola-8b88a936b"
+                    class="hover:text-blue-500 transition underline">LinkedIn</a>
+                <a href="https://wa.me/41765213103" class="hover:text-blue-500 transition underline">Whatsapp</a>
+                <a href="https://github.com/retr0-m" class="hover:text-blue-500 transition underline">GitHub</a>
+                <a href="https://keeping-it-safe.com" class="text-blue-400 hover:text-white transition italic">KIS
+                    Cybersecurity</a>
+                <a href="https://billing.matteocola.com" class="text-blue-400 hover:text-white transition">Get a
+                    Quote</a>
+            </div>
+            <p class="text-gray-500 text-xs">© 2026. Making professional web presence accessible.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800, offset: 100 });
+    </script>
+</body>
+
+</html>

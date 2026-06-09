@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadIntellect Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: #0f172a;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        /* Hamburger animation */
+        .hamburger-line {
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .hamburger.active .line1 {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .hamburger.active .line2 {
+            opacity: 0;
+        }
+
+        .hamburger.active .line3 {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        /* Sidebar slide animation */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 50;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen text-white">
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+
+    <!-- Mobile Header with Hamburger -->
+    <div
+        class="md:hidden fixed top-0 left-0 right-0 bg-slate-900 border-b border-slate-700 z-30 px-4 py-3 flex items-center justify-between">
+        <h1 class="text-xl font-bold">LeadIntellect</h1>
+        <button id="hamburgerBtn" class="hamburger p-2 hover:bg-slate-800 rounded-lg transition">
+            <div class="w-6 h-5 flex flex-col justify-between">
+                <span class="hamburger-line line1 block h-0.5 w-full bg-white rounded"></span>
+                <span class="hamburger-line line2 block h-0.5 w-full bg-white rounded"></span>
+                <span class="hamburger-line line3 block h-0.5 w-full bg-white rounded"></span>
+            </div>
+        </button>
+    </div>
+
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar w-64 border-r border-slate-700 flex flex-col">
+            <div class="p-6 border-b border-slate-700">
+                <h1 class="text-2xl font-bold text-white">LeadIntellect</h1>
+                <p class="text-sm text-slate-400 mt-1">Admin Dashboard</p>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" data-view="customers"
+                    class="nav-item flex items-center px-4 py-3 rounded-lg hover:bg-slate-700/50 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Customers
+                </a>
+
+                <a href="#" data-view="conversations"
+                    class="nav-item flex items-center px-4 py-3 rounded-lg hover:bg-slate-700/50 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                    Conversations
+                </a>
+
+                <a href="#" data-view="templates"
+                    class="nav-item flex items-center px-4 py-3 rounded-lg hover:bg-slate-700/50 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                    Templates
+                </a>
+
+                <a href="#" data-view="automations"
+                    class="nav-item flex items-center px-4 py-3 rounded-lg hover:bg-slate-700/50 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    Automations
+                </a>
+                <a href="ai-config/ai-config.html"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-slate-700/50 transition">
+                    AI Configuration</a>
+            </nav>
+
+
+            <div class="p-4 border-t border-slate-700">
+                <button id="logoutBtn"
+                    class="w-full flex items-center justify-center px-4 py-2 bg-red-600/20 hover:bg-red-600/30 text-red-400 rounded-lg transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto pt-16 md:pt-0">
+            <div class="p-8">
+                <div id="mainContent">
+                    <div class="text-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500 mx-auto"></div>
+                        <p class="mt-4 text-slate-400">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/mobile-menu.js"></script>
+</body>
+
+</html>

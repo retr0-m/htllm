@@ -104,6 +104,33 @@ test_roundtrip.py  round-trip + size benchmark
 gpt2bpe.py         offline token counting fallback
 ```
 
+
+## Examples
+
+chars  html=100119 htllm=75354 saved=25%
+tokens html=56645 htllm=37477 saved=34%
+
+Here saved 34% in tokens by compressing the following files:
+case                       h_ch   t_ch    ch%  h_tok  t_tok   tok%  rt
+----------------------------------------------------------------------
+url with query string        53     48    9%     24     21   12%  ok
+base64 data uri              58     52   10%     28     25   11%  ok
+tailwind classes             52     47   10%     23     20   13%  ok
+inline js with braces        68     61   10%     30     27   10%  ok
+template syntax              53     42   21%     28     18   36%  ok
+boolean attrs                40     36   10%     10      7   30%  ok
+nested mixed                 48     52   -8%     24     24    0%  ok
+void and comment             23     18   22%     10      9   10%  ok
+style block                  48     42   12%     19     17   11%  ok
+quotes in text               44     42    5%     17     16    6%  ok
+pre whitespace               37     34    8%     18     17    6%  ok
+full doc                    147    111   24%     58     53    9%  ok
+deep nesting                148     95   36%     44     41    7%  ok
+test file 1               24910  20304   18%  11868   8466   29%  ok
+test file 2               67717  48985   28%  40762  25965   36%  ok
+test file 3                6673   5385   19%   3682   2751   25%  ok
+----------------------------------------------------------------------
+
 ## License
 
 MIT

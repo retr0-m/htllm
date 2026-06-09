@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadIntellect Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            background: #0a0a0a;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #e5e5e5;
+        }
+
+        input {
+            padding: 5px;
+        }
+
+        .sidebar {
+            background: #111;
+            border-right: 1px solid #1e1e1e;
+        }
+
+        .nav-item {
+            transition: background 0.15s;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: #1a1a1a;
+        }
+
+        .card {
+            background: #111;
+            border: 1px solid #1e1e1e;
+            border-radius: 8px;
+        }
+
+        .badge-hot {
+            background: #1a0a0a;
+            color: #ef4444;
+            border: 1px solid #3f1a1a;
+        }
+
+        .badge-warm {
+            background: #1a1200;
+            color: #f59e0b;
+            border: 1px solid #3f2e00;
+        }
+
+        .badge-cold {
+            background: #0a0f1a;
+            color: #60a5fa;
+            border: 1px solid #1a2a3f;
+        }
+
+        .badge-default {
+            background: #1a1a1a;
+            color: #a0a0a0;
+            border: 1px solid #2a2a2a;
+        }
+
+        input,
+        textarea,
+        select {
+            background: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            color: #e5e5e5;
+            border-radius: 6px;
+            padding: 8px 12px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #555;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #000;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: #e5e5e5;
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #e5e5e5;
+            border: 1px solid #2a2a2a;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: #252525;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 40;
+            display: none;
+        }
+
+        .drawer {
+            position: fixed;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 580px;
+            max-width: 95vw;
+            background: #111;
+            border-left: 1px solid #1e1e1e;
+            z-index: 50;
+            display: none;
+            overflow-y: auto;
+            max-width: 1200px !important;
+        }
+
+        #drawerMetadata,
+        #drawerConversation {
+            max-height: calc(100vh - 60px);
+        }
+
+        .drawer.open,
+        .drawer-overlay.open {
+            display: block;
+        }
+
+        .msg-user {
+            background: #1a1a2e;
+            border-radius: 12px 12px 2px 12px;
+            margin-left: auto;
+            max-width: 80%;
+        }
+
+        .msg-bot {
+            background: #1a1a1a;
+            border-radius: 12px 12px 12px 2px;
+            max-width: 80%;
+        }
+
+        .color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 1px solid #2a2a2a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Mobile menu overlay */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 40;
+            display: none;
+        }
+
+        .mobile-overlay.active {
+            display: block;
+        }
+
+        /* Sidebar responsive behavior */
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                z-index: 50;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+        }
+
+        /* Hamburger button */
+        .hamburger {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 30;
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .hamburger:hover {
+            background: #1a1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            main {
+                padding-top: 3.5rem !important;
+            }
+        }
+
+        /* Responsive cards and grids */
+        @media (max-width: 640px) {
+            .grid.grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .drawer {
+                width: 100%;
+                max-width: 100vw;
+            }
+        }
+
+        /* Message bubbles - handle long content */
+        .msg-user,
+        .msg-bot {
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .msg-user {
+            background: #2563eb;
+            color: white;
+            border-radius: 12px 12px 2px 12px;
+            padding: 12px 16px;
+        }
+
+        .msg-bot {
+            background: #1a1a1a;
+            color: #e5e5e5;
+            border-radius: 12px 12px 12px 2px;
+            padding: 12px 16px;
+        }
+
+        /* Drawer responsive sizing */
+        .drawer {
+            max-width: 1400px !important;
+        }
+
+        @media (max-width: 1024px) {
+            .drawer {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+        }
+
+        /* Ensure panels show correctly on desktop */
+        @media (min-width: 1024px) {
+
+            #panelInfo,
+            #panelChat {
+                display: flex !important;
+            }
+        }
+
+        /* Scrollable areas */
+        #drawerMetadata,
+        #drawerConversation {
+            max-height: calc(100vh - 120px);
+        }
+
+        @media (max-width: 1024px) {
+
+            #drawerMetadata,
+            #drawerConversation {
+                max-height: calc(100vh - 200px);
+            }
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden">
+    <!-- Mobile hamburger button -->
+    <button id="mobileMenuBtn" class="hamburger">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- Mobile overlay -->
+    <div id="mobileOverlay" class="mobile-overlay"></div>
+    <!-- Sidebar -->
+    <aside class="sidebar w-56 flex-shrink-0 flex flex-col h-full">
+
+        <div class="px-5 py-5 border-b border-[#1e1e1e] flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+                <span class="text-base font-bold text-white tracking-tight">LeadIntellect<span
+                        class="text-gray-600">_</span></span>
+                <p id="customerName" class="text-xs text-gray-500 mt-0.5 truncate"></p>
+            </div>
+
+            <!-- Notification Bell -->
+            <div class="flex-shrink-0">
+                <button id="notificationBtn" class="relative p-2 hover:bg-[#1a1a1a] rounded-lg transition">
+                    <svg id="bellIcon" class="w-5 h-5 text-gray-500 transition-colors" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                    <span id="unreadDot"
+                        class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full hidden"></span>
+                </button>
+            </div>
+        </div>
+
+        <nav class="flex-1 py-3 px-2 space-y-0.5">
+            <a href="#" class="nav-item active flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-300"
+                data-section="leads">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0" />
+                </svg>
+                <span data-i18n="nav_leads">Lead</span>
+            </a>
+            <a href="#" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500"
+                data-section="customize">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <span data-i18n="nav_customize">Personalizza</span>
+            </a>
+            <a href="#" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500"
+                data-section="integrations">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+                <span data-i18n="nav_integrations">Integrazioni</span>
+            </a>
+            <a href="#" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500"
+                data-section="quotes">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span data-i18n="nav_quotes">Preventivi</span>
+            </a>
+            <a href="#" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500"
+                data-section="requests">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                <span data-i18n="nav_requests">Richieste</span>
+                <span id="requestsBadge"
+                    class="ml-auto text-xs px-1.5 py-0.5 rounded bg-red-950 text-red-400 hidden"></span>
+            </a>
+            <a href="#" class="nav-item flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500"
+                data-section="calendar">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span data-i18n="nav_calendar">Calendario</span>
+            </a>
+        </nav>
+
+        <div class="px-2 py-3 border-t border-[#1e1e1e] space-y-1">
+            <!-- Language toggle -->
+            <button id="langToggleBtn" onclick="toggleLang(); "
+                class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500 text-left font-medium">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+                EN
+            </button>
+            <button onclick="logout()"
+                class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-gray-500 text-left">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span data-i18n="nav_logout">Esci</span>
+            </button>
+        </div>
+    </aside>
+
+    <div id="notificationDropdown"
+        class="hidden fixed left-4 top-20 w-[calc(100vw-2rem)] sm:w-96 bg-[#0a0a0a] border border-[#2a2a2a] rounded-xl shadow-2xl z-[9999]">
+        <!-- Header -->
+        <div class="p-4 border-b border-[#2a2a2a] flex items-center justify-between bg-[#0a0a0a] rounded-t-xl">
+            <span class="text-sm font-semibold text-white">Notifiche</span>
+            <button id="markAllReadBtn"
+                class="text-xs text-blue-400 hover:text-blue-300 px-2 py-1 hover:bg-[#1a1a1a] rounded transition">
+                Segna tutte
+            </button>
+        </div>
+
+        <!-- Notification List -->
+        <div id="notificationList" class="max-h-[70vh] overflow-y-auto">
+            <!-- Notifications populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="p-8 text-center hidden" id="notificationEmpty">
+            <svg class="w-12 h-12 mx-auto text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <p class="text-sm text-gray-500">Nessuna notifica</p>
+        </div>
+    </div>
+    <!-- Main content -->
+    <main class="flex-1 overflow-y-auto mb-20">
+
+        <!-- ===== LEADS SECTION ===== -->
+        <section id="section-leads" class="section active p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-xl font-semibold text-white" data-i18n="leads_title">Lead</h1>
+                <span id="tierBadge"
+                    class="text-xs px-2 py-1 rounded bg-[#1a1a1a] border border-[#2a2a2a] text-gray-400 uppercase tracking-wide"></span>
+            </div>
+
+            <!-- Stats row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                <div class="card p-4">
+                    <p class="text-xs text-gray-500 mb-1" data-i18n="leads_total">Lead Totali</p>
+                    <p class="text-2xl font-semibold text-white" id="statTotal">—</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs text-gray-500 mb-1" data-i18n="leads_week">Questa Settimana</p>
+                    <p class="text-2xl font-semibold text-white" id="statWeek">—</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs text-gray-500 mb-1" data-i18n="leads_hot">Lead Caldi</p>
+                    <p class="text-2xl font-semibold text-red-400" id="statHot">—</p>
+                </div>
+                <div class="card p-4">
+                    <p class="text-xs text-gray-500 mb-1" data-i18n="leads_month">Questo Mese</p>
+                    <p class="text-2xl font-semibold text-white" id="statMonth">—</p>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="card p-4 mb-6">
+                <p class="text-xs text-gray-500 mb-3" data-i18n="leads_chart_label">Lead negli ultimi 30 giorni</p>
+                <canvas id="leadsChart" height="80"></canvas>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                <input type="text" id="searchInput" data-i18n="leads_search_placeholder"
+                    placeholder="Cerca nome, email, telefono…" class="flex-1 min-w-48" style="background:#111;border:1px solid #2a2a2a;padding:8px
+                12px;border-radius:6px;color:#e5e5e5;font-size:14px;" /> <!-- FIXME -->
+                <select id="scoreFilter"
+                    style="background:#111;border:1px solid #2a2a2a;padding:8px 12px;border-radius:6px;color:#e5e5e5;font-size:14px;width:auto;">
+
+                    <option value="" data-i18n="leads_score_all">Tutti i punteggi</option>
+                    <option value="HOT" data-i18n="leads_score_hot">Caldo</option>
+                    <option value="WARM" data-i18n="leads_score_warm">Tiepido</option>
+                    <option value="COLD" data-i18n="leads_score_cold">Freddo</option>
+                </select>
+                <button class="btn-secondary" onclick="loadLeads(1)" data-i18n="leads_btn_search">Cerca</button>
+            </div>
+
+            <!-- Table -->
+            <div class="card overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-[#1e1e1e]">
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="leads_col_name">Nome</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="leads_col_email">Email</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium hidden md:table-cell"
+                                data-i18n="leads_col_phone">Telefono</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="leads_col_score">Punteggio</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium hidden sm:table-cell"
+                                data-i18n="leads_col_date">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leadsTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-8 text-gray-600 text-sm" data-i18n="leads_loading">
+                                Caricamento…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-between items-center mt-3 text-sm text-gray-500">
+                <span id="paginationInfo"></span>
+                <div class="flex gap-2">
+                    <button id="prevBtn" class="btn-secondary text-xs px-3 py-1.5 disabled:opacity-30"
+                        onclick="changePage(-1)" data-i18n="leads_prev">Precedente</button>
+                    <button id="nextBtn" class="btn-secondary text-xs px-3 py-1.5 disabled:opacity-30"
+                        onclick="changePage(1)" data-i18n="leads_next">Successivo</button>
+                </div>
+            </div>
+        </section>
+        <!-- ===== QUOTES SECTION ===== -->
+        <section id="section-quotes" class="section p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-xl font-semibold text-white" data-i18n="quotes_title">Preventivi</h1>
+                <button class="btn-primary" onclick="openCreateQuoteModal()" data-i18n="quotes_new">Nuovo
+                    Preventivo</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                <input type="text" id="quotesSearchInput" data-i18n="quotes_search_placeholder"
+                    placeholder="Cerca cliente, email…" class="flex-1 min-w-48" />
+                <select id="quotesStatusFilter">
+                    <option value="" data-i18n="quotes_status_all">Tutti gli stati</option>
+                    <option value="draft" data-i18n="quotes_status_draft">Bozza</option>
+                    <option value="sent" data-i18n="quotes_status_sent">Inviato</option>
+                    <option value="viewed" data-i18n="quotes_status_viewed">Visualizzato</option>
+                    <option value="accepted" data-i18n="quotes_status_accepted">Accettato</option>
+                    <option value="rejected" data-i18n="quotes_status_rejected">Rifiutato</option>
+                    <option value="expired" data-i18n="quotes_status_expired">Scaduto</option>
+                </select>
+                <button class="btn-secondary" onclick="loadQuotes()" data-i18n="leads_btn_search">Cerca</button>
+            </div>
+
+            <!-- Table -->
+            <div class="card overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-[#1e1e1e]">
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="quotes_col_number">
+                                Numero</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="quotes_col_customer">
+                                Cliente</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium hidden md:table-cell"
+                                data-i18n="quotes_col_email">Email</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="quotes_col_total">
+                                Totale</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="quotes_col_status">
+                                Stato</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium hidden sm:table-cell"
+                                data-i18n="quotes_col_date">Data</th>
+                            <th class="text-left px-4 py-3 text-xs text-gray-500 font-medium"
+                                data-i18n="quotes_col_actions">
+                                Azioni</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotesTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center py-8 text-gray-600 text-sm" data-i18n="quotes_loading">
+                                Caricamento…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- ===== CUSTOMIZE SECTION ===== -->
+        <section id="section-customize" class="section p-6">
+            <h1 class="text-xl font-semibold text-white mb-6" data-i18n="customize_title">Personalizza</h1>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Template Picker -->
+                <!--
+                  PATCH: customer-dashboard/index.html
+                  Insert as the FIRST child inside <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  in the CUSTOMIZE section.
+                -->
+
+                <div class="card p-5 lg:col-span-2">
+                    <h2 class="text-sm font-semibold text-white mb-1" data-i18n="widget_template_title">Template Widget
+                    </h2>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="widget_template_desc">
+                        Scegli il layout del widget. L'anteprima si aggiorna in tempo reale.
+                    </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="templatePicker">
+
+                        <!-- 1. Default -->
+                        <div class="template-option cursor-pointer rounded-xl border-2 border-[#2a2a2a] p-3 transition"
+                            data-template="default">
+                            <div class="rounded-lg overflow-hidden mb-2" style="background:#0a0a0a;height:72px;">
+                                <svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg"
+                                    style="width:100%;height:100%;">
+                                    <rect x="22" y="8" width="52" height="42" rx="6" fill="#111" stroke="#222"
+                                        stroke-width="1" />
+                                    <rect x="22" y="8" width="52" height="11" rx="6" fill="#1a1a2e" />
+                                    <rect x="22" y="14" width="52" height="5" rx="0" fill="#1a1a2e" />
+                                    <rect x="28" y="24" width="24" height="5" rx="2.5" fill="#1a1a28" />
+                                    <rect x="38" y="33" width="28" height="5" rx="2.5" fill="#3b82f6" />
+                                    <rect x="28" y="42" width="20" height="5" rx="2.5" fill="#1a1a28" />
+                                    <circle cx="84" cy="60" r="9" fill="#3b82f6" />
+                                    <rect x="80" y="56" width="8" height="5" rx="2" fill="white" opacity="0.85" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 font-semibold">Default</p>
+                            <p class="text-xs text-center text-gray-600 mt-0.5">Bolla laterale</p>
+                        </div>
+
+                        <!-- 2. Center Bar -->
+                        <div class="template-option cursor-pointer rounded-xl border-2 border-[#2a2a2a] p-3 transition"
+                            data-template="center-bar">
+                            <div class="rounded-lg overflow-hidden mb-2" style="background:#0a0a0a;height:72px;">
+                                <svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg"
+                                    style="width:100%;height:100%;">
+                                    <rect x="8" y="6" width="84" height="40" rx="6" fill="#08080c"
+                                        stroke="rgba(255,255,255,0.07)" stroke-width="1" />
+                                    <rect x="8" y="6" width="84" height="10" rx="6" fill="#0e0e1a" />
+                                    <rect x="8" y="12" width="84" height="4" rx="0" fill="#0e0e1a" />
+                                    <rect x="14" y="22" width="28" height="4" rx="2" fill="#161620" />
+                                    <rect x="52" y="29" width="32" height="4" rx="2" fill="#3b82f6" />
+                                    <rect x="14" y="38" width="22" height="4" rx="2" fill="#161620" />
+                                    <rect x="8" y="58" width="84" height="12" rx="6" fill="rgba(10,10,16,0.95)"
+                                        stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                                    <rect x="16" y="62" width="54" height="3" rx="1.5" fill="#333" opacity="0.6" />
+                                    <circle cx="88" cy="64" r="5" fill="#3b82f6" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 font-semibold">Center Bar</p>
+                            <p class="text-xs text-center text-gray-600 mt-0.5">Input centrato</p>
+                        </div>
+
+                        <!-- 3. Minimal -->
+                        <div class="template-option cursor-pointer rounded-xl border-2 border-[#2a2a2a] p-3 transition"
+                            data-template="minimal">
+                            <div class="rounded-lg overflow-hidden mb-2" style="background:#0a0a0a;height:72px;">
+                                <svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg"
+                                    style="width:100%;height:100%;">
+                                    <rect x="12" y="6" width="76" height="46" rx="10" fill="white" />
+                                    <rect x="12" y="6" width="76" height="14" rx="10" fill="#f0f0f0" />
+                                    <rect x="12" y="16" width="76" height="4" rx="0" fill="#f0f0f0" />
+                                    <rect x="18" y="26" width="26" height="5" rx="2.5" fill="#f4f4f4" />
+                                    <rect x="44" y="35" width="36" height="5" rx="2.5" fill="#000" />
+                                    <rect x="18" y="44" width="22" height="5" rx="2.5" fill="#f4f4f4" />
+                                    <rect x="22" y="62" width="56" height="9" rx="4.5" fill="white" stroke="#e0e0e0"
+                                        stroke-width="1" />
+                                    <circle cx="36" cy="66.5" r="2.5" fill="#22c55e" />
+                                    <rect x="42" y="64.5" width="24" height="3" rx="1.5" fill="#ddd" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 font-semibold">Minimal</p>
+                            <p class="text-xs text-center text-gray-600 mt-0.5">Pill bianco</p>
+                        </div>
+
+                        <!-- 4. Spotlight -->
+                        <div class="template-option cursor-pointer rounded-xl border-2 border-[#2a2a2a] p-3 transition"
+                            data-template="spotlight">
+                            <div class="rounded-lg overflow-hidden mb-2" style="background:#0a0a0a;height:72px;">
+                                <svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg"
+                                    style="width:100%;height:100%;">
+                                    <rect x="0" y="0" width="100" height="72" rx="8" fill="rgba(0,0,0,0.6)" />
+                                    <rect x="15" y="10" width="70" height="52" rx="10" fill="#0d0d14"
+                                        stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                                    <rect x="15" y="10" width="70" height="14" rx="10" fill="#13131c" />
+                                    <rect x="15" y="19" width="70" height="5" rx="0" fill="#13131c" />
+                                    <rect x="22" y="30" width="26" height="4" rx="2" fill="rgba(255,255,255,0.08)" />
+                                    <rect x="44" y="37" width="32" height="4" rx="2" fill="#3b82f6" />
+                                    <rect x="22" y="44" width="22" height="4" rx="2" fill="rgba(255,255,255,0.08)" />
+                                    <rect x="22" y="52" width="48" height="6" rx="4" fill="rgba(255,255,255,0.06)"
+                                        stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                                    <circle cx="87" cy="62" r="6" fill="rgba(12,12,18,0.9)"
+                                        stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                                    <rect x="84" y="60" width="6" height="4" rx="1" fill="rgba(255,255,255,0.4)" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 font-semibold">Spotlight</p>
+                            <p class="text-xs text-center text-gray-600 mt-0.5">Modale overlay</p>
+                        </div>
+
+                        <!-- 5. Floating Card -->
+                        <div class="template-option cursor-pointer rounded-xl border-2 border-[#2a2a2a] p-3 transition"
+                            data-template="floating-card">
+                            <div class="rounded-lg overflow-hidden mb-2" style="background:#0a0a0a;height:72px;">
+                                <svg viewBox="0 0 100 72" xmlns="http://www.w3.org/2000/svg"
+                                    style="width:100%;height:100%;">
+                                    <rect x="22" y="5" width="60" height="62" rx="10" fill="#111"
+                                        stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                                    <rect x="22" y="5" width="60" height="14" rx="10" fill="#0e0e1a" />
+                                    <rect x="22" y="14" width="60" height="5" rx="0" fill="#0e0e1a" />
+                                    <circle cx="30" cy="12" r="3" fill="#22c55e" />
+                                    <rect x="36" y="24" width="38" height="3" rx="1.5" fill="#333" />
+                                    <rect x="36" y="29" width="30" height="3" rx="1.5" fill="#2a2a2a" />
+                                    <rect x="28" y="36" width="28" height="4" rx="2" fill="#1a1a28" />
+                                    <rect x="36" y="43" width="38" height="4" rx="2" fill="#3b82f6" />
+                                    <rect x="28" y="52" width="22" height="4" rx="2" fill="#1a1a28" />
+                                    <rect x="22" y="59" width="60" height="8" rx="0" fill="rgba(255,255,255,0.03)"
+                                        stroke="none" />
+                                    <rect x="28" y="62" width="42" height="3" rx="1.5" fill="rgba(255,255,255,0.07)" />
+                                </svg>
+                            </div>
+                            <p class="text-xs text-center text-gray-400 font-semibold">Floating Card</p>
+                            <p class="text-xs text-center text-gray-600 mt-0.5">Card sempre visibile</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <style>
+                    .template-option {
+                        transition: border-color 0.15s, background 0.12s;
+                    }
+
+                    .template-option:hover {
+                        border-color: #444;
+                        background: rgba(255, 255, 255, 0.02);
+                    }
+
+                    .template-option.selected {
+                        border-color: #fff;
+                        background: rgba(255, 255, 255, 0.03);
+                    }
+
+                    .template-option.selected p:first-of-type {
+                        color: #fff;
+                    }
+                </style>
+
+                <style>
+                    .template-option {
+                        transition: border-color 0.15s, background 0.12s;
+                    }
+
+                    .template-option:hover {
+                        border-color: #444;
+                        background: rgba(255, 255, 255, 0.02);
+                    }
+
+                    .template-option.selected {
+                        border-color: #fff;
+                        background: rgba(255, 255, 255, 0.03);
+                    }
+
+                    .template-option.selected p:first-of-type {
+                        color: #fff;
+                    }
+                </style>
+
+                <style>
+                    .template-option {
+                        transition: border-color 0.15s, background 0.15s;
+                    }
+
+                    .template-option:hover {
+                        border-color: #444;
+                        background: rgba(255, 255, 255, 0.02);
+                    }
+
+                    .template-option.selected {
+                        border-color: #fff;
+                        background: rgba(255, 255, 255, 0.03);
+                    }
+
+                    .template-option.selected p:first-of-type {
+                        color: #fff;
+                    }
+                </style>
+                <!-- Widget colors -->
+                <div class="card p-5">
+                    <h2 class="text-sm font-semibold text-white mb-1" data-i18n="widget_section_title">Aspetto del
+                        Widget</h2>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="widget_section_desc">Personalizza i colori e il
+                        comportamento del widget</p>
+
+                    <div class="space-y-3" id="colorFields"></div>
+
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="widget_intro_label">Messaggio di
+                                Benvenuto</label>
+                            <input type="text" id="introMessage" data-i18n="widget_intro_placeholder"
+                                placeholder="Ciao! Come posso aiutarti?" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="widget_placeholder_label">Testo
+                                del campo di input</label>
+                            <input type="text" id="widgetPlaceholder" placeholder="Scrivi un messaggio…" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="widget_position_label">Posizione
+                                del Widget</label>
+                            <select id="widgetPosition">
+                                <option value="bottom-right" data-i18n="widget_position_br">In basso a destra</option>
+                                <option value="bottom-left" data-i18n="widget_position_bl">In basso a sinistra</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mt-4">
+                        <button class="btn-primary text-sm" onclick="saveWidgetConfig()" data-i18n="widget_save">Salva
+                            Widget</button>
+                    </div>
+                    <p id="widgetSaveMsg" class="text-xs text-green-400 mt-2 hidden" data-i18n="widget_saved">Salvato
+                        con successo.</p>
+                </div>
+
+                <!-- Widget preview -->
+                <div class="card p-5">
+                    <h2 class="text-sm font-semibold text-white mb-1" data-i18n="preview_title">Anteprima</h2>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="preview_desc">L'anteprima si aggiorna in tempo
+                        reale</p>
+                    <div id="widgetPreview" class="relative rounded-lg overflow-hidden"
+                        style="height:380px;background:#0a0a0a;">
+                        <div id="previewWidget" class="absolute bottom-4 right-4" style="width:320px;">
+                            <div id="previewChat" class="rounded-xl overflow-hidden shadow-2xl"
+                                style="border:1px solid rgba(255,255,255,0.08);">
+                                <div id="previewHeader" class="px-4 py-3 flex items-center gap-2">
+                                    <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                                    <span id="previewCompany"
+                                        class="text-sm font-medium text-white flex-1 truncate"></span>
+                                </div>
+                                <div id="previewMessages" class="px-3 py-3 space-y-2"
+                                    style="height:200px;overflow:hidden;">
+                                    <div id="previewBotMsg" class="text-sm px-3 py-2 rounded-xl"
+                                        style="max-width:85%;border-radius:12px 12px 12px 2px;">
+                                        <span id="previewIntro"></span>
+                                    </div>
+                                </div>
+                                <div id="previewInput" class="px-3 py-2 flex gap-2"
+                                    style="border-top:1px solid rgba(255,255,255,0.06);">
+                                    <div class="flex-1 rounded-full px-3 py-1.5 text-xs" id="previewInputBox"
+                                        style="opacity:0.4;">…</div>
+                                    <div id="previewSendBtn"
+                                        class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email templates -->
+                <div class="card p-5">
+                    <h2 class="text-sm font-semibold text-white mb-1" data-i18n="email_section_title">Template Email
+                    </h2>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="email_section_desc">Modifica le email inviate ai
+                        tuoi lead</p>
+                    <details class="mb-4">
+                        <summary data-i18n="email_custom_elements_summary" id="email-custom-elements"
+                            class="cursor-pointer text-xs font-medium text-gray-400 hover:text-gray-300 mb-2">
+                            Usa elementi custom
+                        </summary>
+
+                        <p class="text-xs text-gray-500 mb-3 mt-2" data-i18n="email_placeholders_desc">
+                            Puoi inserire nei template email i seguenti placeholder che verranno sostituiti con i dati
+                            reali del lead:
+                        </p>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs">
+                                <thead>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <th class="text-left px-3 py-2 text-gray-500 font-medium w-48">Placeholder</th>
+                                        <th class="text-left px-3 py-2 text-gray-500 font-medium">Descrizione</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-400">
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{lead_name}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_name">Rimpiazzato con
+                                                il nome del
+                                                lead</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{lead_email}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_email">Rimpiazzato con
+                                                l'email del
+                                                lead</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{lead_phone}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_phone">Rimpiazzato con
+                                                il telefono del
+                                                lead</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{lead_score}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_score">Punteggio di
+                                                qualificazione (HOT,
+                                                WARM, COLD)</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{lead_message}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_message">Messaggio
+                                                originale inviato dal
+                                                lead</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{conversation_link}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_conversation">Link alla
+                                                conversazione del
+                                                lead nel dashboard</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{customer_name}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_customer_name">Il nome
+                                                della tua
+                                                azienda</span></td>
+                                    </tr>
+                                    <tr class="border-b border-[#2a2a2a]">
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{timestamp}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_timestamp">Data e ora
+                                                in cui il lead si è
+                                                qualificato</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-3 py-2"><code
+                                                class="bg-[#1a1a1a] px-2 py-1 rounded text-xs font-mono">{{website_url}}</code>
+                                        </td>
+                                        <td class="px-3 py-2"><span data-i18n="email_placeholder_website_url">URL del
+                                                sito web da cui
+                                                proviene il lead</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+
+                    <div class="flex gap-2 mb-4">
+                        <button class="btn-secondary text-xs px-3 py-1.5" id="tabWelcome"
+                            onclick="switchEmailTab('welcome_email')" data-i18n="email_tab_welcome">Email di
+                            Benvenuto</button>
+                        <button class="btn-secondary text-xs px-3 py-1.5" id="tabFollowup"
+                            onclick="switchEmailTab('follow_up_24h')" data-i18n="email_tab_followup">Follow-up
+                            (24h)</button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1"
+                                data-i18n="email_subject_label">Oggetto</label>
+                            <input type="text" id="emailSubject" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="email_plain_label">Testo
+                                Email</label>
+                            <textarea id="emailPlain" rows="10"
+                                style="background:#0a0a0a;border:1px solid #2a2a2a;border-radius:6px;padding:8px 12px;width:100%;color:#e5e5e5;font-size:13px;resize:vertical;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 mt-4">
+                        <button class="btn-primary text-sm" onclick="saveEmailTemplate()" data-i18n="email_save">Salva
+                            Template</button>
+                        <button class="btn-secondary text-sm" onclick="previewEmail()"
+                            data-i18n="email_preview">Anteprima</button>
+                        <!-- FIXME: fix preview -->
+                        <!-- TODO: add send_custom_html_request_notification -->
+                    </div>
+                    <p id="emailSaveMsg" class="text-xs text-green-400 mt-2 hidden" data-i18n="email_saved">Salvato con
+                        successo.</p>
+                </div>
+
+                <!-- Notifications -->
+                <div class="card p-5">
+                    <h2 class="text-sm font-semibold text-white mb-1" data-i18n="notif_section_title">Notifiche</h2>
+                    <p class="text-xs text-gray-500 mb-4" data-i18n="notif_section_desc">Dove inviare avvisi quando
+                        arriva un nuovo lead qualificato</p>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="notif_emails_label">Indirizzi
+                                Email per le Notifiche</label>
+                            <textarea id="notifEmails" rows="3" data-i18n="notif_emails_placeholder"
+                                placeholder="uno@esempio.com&#10;due@esempio.com"
+                                style="background:#0a0a0a;border:1px solid #2a2a2a;border-radius:6px;padding:8px 12px;width:100%;color:#e5e5e5;font-size:13px;resize:vertical;"></textarea>
+                            <p class="text-xs text-gray-600 mt-1" data-i18n="notif_emails_hint">Un indirizzo per riga
+                            </p>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="notif_webhook_label">Webhook
+                                URL</label>
+                            <input type="url" id="webhookUrl" data-i18n="notif_webhook_placeholder"
+                                placeholder="https://hooks.esempio.com/lead" />
+                            <p class="text-xs text-gray-600 mt-1" data-i18n="notif_webhook_hint">Payload POST inviato
+                                quando un lead si qualifica</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary text-sm mt-4" onclick="saveNotifications()" data-i18n="notif_save">Salva
+                        Notifiche</button>
+                    <p id="notifSaveMsg" class="text-xs text-green-400 mt-2 hidden" data-i18n="notif_saved">Salvato con
+                        successo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== INTEGRATIONS SECTION ===== -->
+        <section id="section-integrations" class="section p-6">
+            <h1 class="text-xl font-semibold text-white mb-6" data-i18n="integrations_title">Integrazioni</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <!-- HubSpot -->
+                <div class="card p-5">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h2 class="text-sm font-semibold text-white" data-i18n="hubspot_title">HubSpot CRM</h2>
+                            <p class="text-xs text-gray-500 mt-0.5" data-i18n="hubspot_desc">Sincronizza i lead
+                                qualificati con i contatti HubSpot</p>
+                        </div>
+                        <span id="hubspotStatus"
+                            class="text-xs px-2 py-0.5 rounded bg-[#1a1a1a] border border-[#2a2a2a] text-gray-500"
+                            data-i18n="hubspot_not_configured">Non configurato</span>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1" data-i18n="hubspot_key_label">Token App Privata
+                            HubSpot</label>
+                        <input type="password" id="hubspotKey"
+                            placeholder="pat-na1-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+                    </div>
+                    <button class="btn-primary text-sm mt-3" onclick="saveHubspot()" data-i18n="hubspot_save">Salva e
+                        Attiva</button>
+                    <p id="hubspotSaveMsg" class="text-xs text-green-400 mt-2 hidden" data-i18n="hubspot_saved">Salvato.
+                        I lead verranno sincronizzati con HubSpot.</p>
+                </div>
+                <div class="card p-5">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h2 class="text-sm font-semibold text-white" data-i18n="ics_title">Google Calendar / Apple
+                                Calendar</h2>
+                            <p class="text-xs text-gray-500 mt-0.5" data-i18n="ics_desc">Sottoscrivi gli appuntamenti
+                                accettati nel tuo
+                                calendario</p>
+                        </div>
+                        <span id="icsStatus"
+                            class="text-xs px-2 py-0.5 rounded bg-green-950 border border-green-800 text-green-400"
+                            data-i18n="ics_active">Attivo</span>
+                    </div>
+                    <label class="block text-xs text-gray-400 mb-1" data-i18n="calendar_ics_label">URL feed
+                        calendario</label>
+                    <input type="text" id="icsUrl" readonly class="font-mono text-xs mb-2" />
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="btn-secondary text-xs" onclick="copyIcsUrl()"
+                            data-i18n="calendar_ics_copy">Copia</button>
+                        <button class="btn-secondary text-xs" onclick="rotateIcsUrl()"
+                            data-i18n="calendar_ics_rotate">Rigenera</button>
+                    </div>
+                    <p class="text-xs text-gray-600 mt-2" data-i18n="calendar_ics_help">Aggiungi questo URL al tuo
+                        Google Calendar
+                        (Altri calendari &gt; Da URL).</p>
+                </div>
+
+                <!-- Meta (coming soon) -->
+                <div class="card p-5 opacity-50">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <h2 class="text-sm font-semibold text-white" data-i18n="meta_title">Meta Lead Ads</h2>
+                            <p class="text-xs text-gray-500 mt-0.5" data-i18n="meta_desc">Importa lead direttamente
+                                dagli annunci Facebook/Instagram</p>
+                        </div>
+                        <span class="text-xs px-2 py-0.5 rounded bg-[#1a1a1a] border border-[#2a2a2a] text-gray-500"
+                            data-i18n="meta_coming">Prossimamente</span>
+                    </div>
+                    <p class="text-xs text-gray-600" data-i18n="meta_body">Connetti il tuo account Meta Business per
+                        importare automaticamente i lead.</p>
+                </div>
+            </div>
+        </section>
+        <section id="section-requests" class="section p-6">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+                <div class="flex items-center gap-3">
+                    <h1 class="text-xl font-semibold text-white" data-i18n="requests_title">Richieste Appuntamento</h1>
+                    <span id="requestsCount"
+                        class="text-xs px-2 py-1 rounded bg-[#1a1a1a] border border-[#2a2a2a] text-gray-400">0</span>
+                </div>
+                <button class="btn-secondary text-sm" onclick="loadRequests()"
+                    data-i18n="leads_btn_search">Aggiorna</button>
+            </div>
+            <div id="requestsList"></div>
+        </section>
+        <section id="section-calendar" class="section p-6">
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
+                <h1 class="text-xl font-semibold text-white" data-i18n="calendar_title">Calendario</h1>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="btn-secondary text-xs px-3 py-1" id="viewBtnMonth" onclick="setView('month')"
+                        data-i18n="calendar_view_month">Mese</button>
+                    <button class="btn-secondary text-xs px-3 py-1" id="viewBtnWeek" onclick="setView('week')"
+                        data-i18n="calendar_view_week">Settimana</button>
+                    <button class="btn-secondary text-xs px-3 py-1" id="viewBtnAgenda" onclick="setView('agenda')"
+                        data-i18n="calendar_view_agenda">Agenda</button>
+                    <button class="btn-primary text-xs px-3 py-1" onclick="openManualAppt()" data-i18n="calendar_new">+
+                        Nuovo</button>
+                </div>
+            </div>
+            <div id="calendarBody" class="mb-6"></div>
+
+
+        </section>
+
+    </main>
+
+    <!-- Lead detail drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <div class="drawer" id="leadDrawer" style="max-width: 1400px;">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-[#1e1e1e] sticky top-0 bg-[#111]">
+            <h2 class="text-sm font-semibold text-white" data-i18n="drawer_title">Dettaglio Lead</h2>
+            <button onclick="closeDrawer()" class="text-gray-500 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+
+        <!-- Mobile Tabs (show on mobile, hide on desktop) -->
+        <div class="lg:hidden flex border-b border-[#1e1e1e]">
+            <button id="tabInfo" class="flex-1 px-4 py-3 text-sm font-medium text-white border-b-2 border-white"
+                onclick="switchDrawerTab('info')">
+                Info
+            </button>
+            <button id="tabChat"
+                class="flex-1 px-4 py-3 text-sm font-medium text-gray-500 border-b-2 border-transparent"
+                onclick="switchDrawerTab('chat')">
+                Chat
+            </button>
+        </div>
+
+        <!-- Two Column Layout: 35/65 on desktop, tabs on mobile -->
+        <div class="flex flex-col lg:flex-row h-full overflow-hidden">
+            <!-- Left Column: Metadata -->
+            <div id="panelInfo"
+                class="w-full lg:w-[50%] border-b lg:border-b-0 lg:border-r border-[#1e1e1e] overflow-y-auto p-5"
+                style="display: block;">
+                <div id="drawerMetadata"></div>
+            </div>
+
+            <!-- Right Column: Conversation -->
+            <div id="panelChat" class="w-full lg:w-[50%] flex flex-col lg:flex" style="display: none;">
+                <div class="px-5 py-3 border-b border-[#1e1e1e] hidden lg:block">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase" data-i18n="drawer_conversation">
+                        Conversazione
+                    </h3>
+                </div>
+                <div id="drawerConversation" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Detail Drawer -->
+    <div class="drawer-overlay" id="quoteDrawerOverlay" onclick="closeQuoteDrawer()"></div>
+    <div class="drawer" id="quoteDrawer">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-[#1e1e1e] sticky top-0 bg-[#111]">
+            <h2 class="text-sm font-semibold text-white" data-i18n="quote_detail_title">Dettaglio Preventivo</h2>
+            <button onclick="closeQuoteDrawer()"
+                class="text-gray-500 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+        <div id="quoteDrawerContent" class="p-5"></div>
+    </div>
+
+    <!-- Create Quote Modal -->
+    <div class="drawer-overlay" id="createQuoteOverlay" onclick="closeCreateQuoteModal()"></div>
+    <div class="drawer" id="createQuoteModal" style="width:600px;max-width:95vw;">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-[#1e1e1e] sticky top-0 bg-[#111]">
+            <h2 class="text-sm font-semibold text-white" data-i18n="create_quote_title">Nuovo Preventivo</h2>
+            <button onclick="closeCreateQuoteModal()"
+                class="text-gray-500 hover:text-white text-xl leading-none">&times;</button>
+        </div>
+        <div class="p-5">
+            <form id="createQuoteForm" class="space-y-5">
+                <!-- Customer Info -->
+                <div>
+                    <h3 class="text-sm font-medium text-white mb-3" data-i18n="create_quote_customer">Informazioni
+                        Cliente
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-sm font-medium text-white mb-2"
+                                data-i18n="create_quote_template">Template *</label>
+                            <select id="quoteTemplateSelect" required
+                                class="w-full px-4 py-2 bg-[#111] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-white">
+                                <option value="">Loading templates...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="create_quote_name">Nome</label>
+                            <input type="text" id="quoteCustomerName" required />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1" data-i18n="create_quote_email">Email</label>
+                            <input type="email" id="quoteCustomerEmail" required />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1"
+                                data-i18n="create_quote_phone">Telefono</label>
+                            <input type="tel" id="quoteCustomerPhone" />
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1"
+                                data-i18n="create_quote_company">Azienda</label>
+                            <input type="text" id="quoteCustomerCompany" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line Items -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-medium text-white" data-i18n="create_quote_items">Voci del Preventivo
+                        </h3>
+                        <button type="button" class="btn-secondary text-xs px-2 py-1" onclick="addQuoteLineItem()"
+                            data-i18n="create_quote_add_item">Aggiungi Voce</button>
+                    </div>
+                    <div id="quoteLineItems" class="space-y-2"></div>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1" data-i18n="create_quote_email_subject">Oggetto
+                            Email</label>
+                        <input type="text" id="quoteEmailSubject" />
+                    </div>
+                    <div class="mt-3">
+                        <label class="block text-xs text-gray-400 mb-1" data-i18n="create_quote_email_body">Messaggio
+                            Email</label>
+                        <textarea id="quoteEmailBody" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-2">
+                    <button type="submit" class="btn-primary" data-i18n="create_quote_btn_create">Crea
+                        Preventivo</button>
+                    <button type="button" class="btn-secondary" onclick="closeCreateQuoteModal()"
+                        data-i18n="create_quote_btn_cancel">Annulla</button>
+                </div>
+                <p id="createQuoteMsg" class="text-xs hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="/dashboard/js/i18n.js"></script>
+    <script src="/dashboard/js/auth.js"></script>
+    <script src="/dashboard/js/api.js"></script>
+    <script src="/dashboard/js/app.js"></script>
+    <script src="/dashboard/js/requests.js"></script>
+    <script src="/dashboard/js/calendar.js"></script>
+    <script src="/dashboard/js/modals.js"></script>
+</body>
+
+</html>

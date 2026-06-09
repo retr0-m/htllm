@@ -26,6 +26,7 @@ def _make_token_counter():
     try:
         from htllm.gpt2bpe import count_tokens
         count_tokens("warmup")
+        print("gpt2 bpe proxy ready")
         return count_tokens, "gpt2 bpe proxy"
     except Exception as exc:
         return None, "unavailable ({0})".format(exc)
@@ -63,6 +64,9 @@ SAMPLES = {
         '<p class="lead">Deeply nested content here</p>'
         '</div></div></article></section></div></div>'
     ),
+    "test file 1": open("./test_files/1.html").read(),
+    "test file 2": open("./test_files/2.html").read(),
+    "test file 3": open("./test_files/3.html").read(),
 }
 
 # Optional: drop a real page at this path to include it in the run.
