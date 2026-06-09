@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "htllm"
+version = "0.1.0"
+description = "Compact, lossless HTML serialization format optimized for LLM context windows"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Matteo Cola", email = "info@matteocola.com" }]
+keywords = ["html", "llm", "tokenizer", "compression", "rag", "context-window"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: HTML",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "tiktoken"]
+
+[project.urls]
+Homepage = "https://github.com/retr0-m/htllm"
+Repository = "https://github.com/retr0-m/htllm"
+Issues = "https://github.com/retr0-m/htllm/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["htllm*"]
